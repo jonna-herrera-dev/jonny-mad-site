@@ -64,5 +64,29 @@ export const streamingLinksGangsters: StreamingLinksMap = {
 	},
 };
 
+/** MAD SESSION #3 — Juicebox */
+export const streamingLinksJuicebox: StreamingLinksMap = {
+	spotify: {
+		web: "https://open.spotify.com/intl-es/track/3NJRij4tMrUCPBBMsv5k2K?si=c3be514be3734c9b",
+		app: "spotify:track:3NJRij4tMrUCPBBMsv5k2K",
+	},
+	apple: {
+		web: "https://music.apple.com/es/song/juicebox-feat-ivan-m/6846274568",
+		app: "https://music.apple.com/es/song/juicebox-feat-ivan-m/6846274568",
+	},
+	tidal: {
+		web: "https://tidal.com/track/587184902/u",
+		app: "tidal://track/587184902",
+	},
+	youtube: {
+		web: "https://music.youtube.com/watch?v=nirB47OoQCg&si=sRznvvKHZT_j_XsM&drli=1",
+		app: "https://music.youtube.com/watch?v=nirB47OoQCg&si=sRznvvKHZT_j_XsM&drli=1",
+	},
+	amazon: {
+		web: "https://music.amazon.es/tracks/B0HVR3NGN6/?ref=dm_sh_7mJVm9j77IOsy7pXe9PcQe6OO",
+		app: null,
+	},
+};
+
 /** Alias histórico — Cha Cun Cha */
 export const streamingLinks = streamingLinksChaCunCha;

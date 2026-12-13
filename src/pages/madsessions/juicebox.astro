@@ -1,0 +1,136 @@
+---
+/**
+ * MAD SESSION — Juicebox
+ * Ruta: /madsessions/juicebox
+ */
+import MadSessionLayout from "../../layouts/MadSessionLayout.astro";
+import PlatformLinks from "../../components/madsession/PlatformLinks.astro";
+import { streamingLinksJuicebox } from "../../data/streamingLinks";
+import styles from "./a-ritmo-cha-cun-cha.module.css";
+
+const audioFilename = "JuiceBox-MSR-(320K).mp3";
+const audioSrc = `/assets/audio/${encodeURIComponent(audioFilename)}`;
+---
+
+<MadSessionLayout
+	title="JONNY MAD | MAD SESSIONS #3 — Juicebox"
+	description="MAD SESSIONS #3 — Juicebox. JONNY MAD feat. Ivan M."
+	lang="en"
+>
+	<section class={styles.hero} aria-labelledby="session-title">
+		<div class={styles.logoBlock}>
+			<div class={styles.logoRing}>
+				<img
+					src="/assets/images/jonnymad-logo-160.webp"
+					srcset="/assets/images/jonnymad-logo-160.webp 160w, /assets/images/jonnymad-logo-256.webp 256w"
+					sizes="(min-width: 48rem) 5rem, 3.75rem"
+					alt="JONNY MAD"
+					width="256"
+					height="256"
+					loading="eager"
+					decoding="async"
+					fetchpriority="high"
+				/>
+			</div>
+			<span class={styles.kicker}>Madhouse Riddim Lab Presents</span>
+		</div>
+
+		<div class={styles.coverWrap}>
+			<div class={styles.coverGlow} aria-hidden="true"></div>
+			<div class={styles.coverInner}>
+				<img
+					src="/assets/images/portada-juicebox-640.webp"
+					srcset="/assets/images/portada-juicebox-640.webp 640w, /assets/images/portada-juicebox-960.webp 960w"
+					sizes="(min-width: 64rem) 17rem, (min-width: 48rem) 13rem, min(62vw, 10rem)"
+					alt="MAD SESSIONS #3 — Juicebox"
+					width="960"
+					height="960"
+					loading="eager"
+					decoding="async"
+					fetchpriority="high"
+				/>
+			</div>
+		</div>
+
+		<div class={styles.ctaBlock}>
+			<button type="button" class={styles.cta} id="listen-cta">
+				Listen now
+			</button>
+			<div class={styles.streamRow}>
+				<span class={styles.ping} aria-hidden="true"></span>
+				<span class={styles.streamLabel}>Streaming worldwide</span>
+			</div>
+		</div>
+
+		<dialog class={styles.listenDialog} id="listen-dialog" aria-labelledby="listen-dialog-title">
+			<div class={styles.listenPanel}>
+				<button
+					type="button"
+					class={styles.listenClose}
+					id="listen-dialog-close"
+					aria-label="Cerrar reproductor"
+				>
+					×
+				</button>
+				<h2 id="listen-dialog-title" class={styles.listenTitle}>MAD SESSIONS #3</h2>
+				<p class={styles.listenMeta}>Juicebox</p>
+				<audio
+					id="listen-audio"
+					class={styles.listenAudio}
+					controls
+					preload="none"
+					src={audioSrc}
+				>
+					Tu navegador no reproduce audio embebido.
+				</audio>
+			</div>
+		</dialog>
+	</section>
+
+	<PlatformLinks links={streamingLinksJuicebox} />
+
+	<div class={styles.deco} aria-hidden="true">
+		<span></span>
+		<span></span>
+		<span></span>
+		<span></span>
+		<span></span>
+		<span></span>
+	</div>
+
+	<script>
+		function initListenModal() {
+			const trigger = document.getElementById("listen-cta");
+			const dialog = document.getElementById("listen-dialog");
+			const closeBtn = document.getElementById("listen-dialog-close");
+			const audio = document.getElementById("listen-audio");
+
+			if (!(trigger instanceof HTMLElement)) return;
+			if (!(dialog instanceof HTMLDialogElement)) return;
+			if (!(audio instanceof HTMLAudioElement)) return;
+
+			function pauseAndReset() {
+				audio.pause();
+				audio.currentTime = 0;
+			}
+
+			trigger.addEventListener("click", () => {
+				dialog.showModal();
+				if (audio.readyState < 2) audio.load();
+				audio.play().catch(() => {});
+			});
+
+			closeBtn?.addEventListener("click", () => {
+				dialog.close();
+			});
+
+			dialog.addEventListener("close", pauseAndReset);
+
+			dialog.addEventListener("click", (e) => {
+				if (e.target === dialog) dialog.close();
+			});
+		}
+
+		initListenModal();
+	</script>
+</MadSessionLayout>

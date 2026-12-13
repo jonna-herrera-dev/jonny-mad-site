@@ -181,6 +181,12 @@
 	}
 }
 
+@media (min-width: 64rem) {
+	.releaseGrid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
 .releaseCard {
 	display: flex;
 	flex-direction: column;
@@ -196,6 +202,10 @@
 
 .releaseCardAlt {
 	box-shadow: 0 0 0 1px rgba(255, 0, 255, 0.06);
+}
+
+.releaseCardJuice {
+	box-shadow: 0 0 0 1px rgba(102, 255, 51, 0.08);
 }
 
 .cover {
@@ -254,6 +264,10 @@
 	color: var(--color-secondary);
 }
 
+.releaseTrackJuice {
+	color: var(--color-primary);
+}
+
 .releaseCopy {
 	margin: 0;
 	font-size: 0.9rem;
@@ -294,6 +308,11 @@
 .releaseBtnAlt {
 	background-color: var(--color-secondary);
 	color: var(--color-white);
+}
+
+.releaseBtnJuice {
+	background-color: var(--color-primary);
+	color: var(--color-black);
 }
 
 /* Visualizer bajo plataformas: separación + aire para el bounce */

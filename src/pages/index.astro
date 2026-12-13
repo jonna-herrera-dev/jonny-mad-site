@@ -6,7 +6,7 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import Container from "../components/ui/Container.astro";
 import PlatformLinks from "../components/madsession/PlatformLinks.astro";
-import { streamingLinksGangsters } from "../data/streamingLinks";
+import { streamingLinksJuicebox } from "../data/streamingLinks";
 import "../styles/madsession.css";
 import styles from "./index.module.css";
 import msStyles from "./madsessions/a-ritmo-cha-cun-cha.module.css";
@@ -119,6 +119,40 @@ import msStyles from "./madsessions/a-ritmo-cha-cun-cha.module.css";
 							</a>
 						</div>
 					</article>
+
+					<article class={`${styles.releaseCard} ${styles.releaseCardJuice}`}>
+						<div class={styles.cover}>
+							<img
+								src="/assets/images/portada-juicebox-640.webp"
+								srcset="/assets/images/portada-juicebox-640.webp 640w, /assets/images/portada-juicebox-960.webp 960w"
+								sizes="(min-width: 48rem) 10.5rem, 9.5rem"
+								alt="Portada MAD SESSIONS #3 — Juicebox"
+								width="640"
+								height="640"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+						<div>
+							<h3 class={styles.releaseTitle}>MAD Sessions #3</h3>
+							<p class={`${styles.releaseTrack} ${styles.releaseTrackJuice}`}>
+								Juicebox feat. Ivan M
+							</p>
+							<p class={styles.releaseCopy}>
+								Una sesión cruda y jugosa. JonnyMad y Ivan M se encuentran en un golpe
+								directo de actitud Madhouse.
+							</p>
+						</div>
+						<div class={styles.releaseActions}>
+							<a
+								class={`${styles.releaseBtn} ${styles.releaseBtnJuice}`}
+								href="/madsessions/juicebox"
+								data-astro-prefetch="viewport"
+							>
+								Escuchar MAD Sessions #3
+							</a>
+						</div>
+					</article>
 				</div>
 			</Container>
 		</section>
@@ -138,7 +172,7 @@ import msStyles from "./madsessions/a-ritmo-cha-cun-cha.module.css";
 				</header>
 
 				<div class="madSessionTokens">
-					<PlatformLinks links={streamingLinksGangsters} showTitle={false} />
+					<PlatformLinks links={streamingLinksJuicebox} showTitle={false} />
 					<div class={`${msStyles.deco} ${styles.platformDeco}`} aria-hidden="true">
 						<span></span>
 						<span></span>
