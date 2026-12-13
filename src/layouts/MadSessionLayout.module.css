@@ -16,6 +16,7 @@
 	overflow: hidden;
 }
 
+/* Mobile: radial soft sin filter (Safari iOS sufre con blur grandes) */
 .glowPrimary {
 	position: absolute;
 	top: -10%;
@@ -23,8 +24,12 @@
 	width: 60%;
 	height: 60%;
 	border-radius: 50%;
-	background: color-mix(in srgb, var(--ms-primary) 20%, transparent);
-	filter: blur(140px);
+	background: radial-gradient(
+		circle,
+		color-mix(in srgb, var(--ms-primary) 26%, transparent) 0%,
+		transparent 70%
+	);
+	filter: none;
 }
 
 .glowSecondary {
@@ -34,8 +39,24 @@
 	width: 50%;
 	height: 50%;
 	border-radius: 50%;
-	background: color-mix(in srgb, var(--ms-secondary) 20%, transparent);
-	filter: blur(120px);
+	background: radial-gradient(
+		circle,
+		color-mix(in srgb, var(--ms-secondary) 24%, transparent) 0%,
+		transparent 70%
+	);
+	filter: none;
+}
+
+@media (min-width: 48rem) {
+	.glowPrimary {
+		background: color-mix(in srgb, var(--ms-primary) 20%, transparent);
+		filter: blur(140px);
+	}
+
+	.glowSecondary {
+		background: color-mix(in srgb, var(--ms-secondary) 20%, transparent);
+		filter: blur(120px);
+	}
 }
 
 .main {

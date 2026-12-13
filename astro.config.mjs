@@ -5,7 +5,7 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
 	prefetch: {
 		prefetchAll: false,
-		defaultStrategy: "tap",
+		defaultStrategy: "viewport",
 	},
 	redirects: {
 		"/madsession/a-ritmo-cha-cun-cha": "/madsessions/a-ritmo-cha-cun-cha",
